@@ -1,0 +1,19 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.secret.yaml
+*.secret.yml
+
+# Helm generated dependencies
+**/charts/*/charts/
+
+# Temporary files
+*.tmp
+*.bak
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
