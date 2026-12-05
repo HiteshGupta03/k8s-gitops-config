@@ -1,0 +1,12 @@
+﻿apiVersion: v1
+kind: Namespace
+metadata:
+  name: mbeautycakes-production
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+  labels:
+    environment: production
+    app.kubernetes.io/part-of: mbeautycakes
+    pod-security.kubernetes.io/enforce: baseline
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted

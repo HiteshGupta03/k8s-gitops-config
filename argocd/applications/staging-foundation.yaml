@@ -1,0 +1,17 @@
+﻿apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: staging-foundation
+  namespace: argocd
+spec:
+  project: mbeautycakes-staging
+  source:
+    repoURL: https://github.com/HiteshGupta03/k8s-gitops-config.git
+    targetRevision: main
+    path: environments/staging
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: mbeautycakes-staging
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=false

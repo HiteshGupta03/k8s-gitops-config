@@ -1,0 +1,17 @@
+﻿apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: production-foundation
+  namespace: argocd
+spec:
+  project: mbeautycakes-production
+  source:
+    repoURL: https://github.com/HiteshGupta03/k8s-gitops-config.git
+    targetRevision: main
+    path: environments/production
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: mbeautycakes-production
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=false

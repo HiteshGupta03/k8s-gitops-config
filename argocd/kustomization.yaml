@@ -2,7 +2,11 @@
 kind: Kustomization
 resources:
   - projects/mbeautycakes-dev.yaml
+  - projects/mbeautycakes-staging.yaml
+  - projects/mbeautycakes-production.yaml
   - applications/auth-service.yaml
   - applications/catalog-service.yaml
   - applications/frontend.yaml
   - applications/order-service.yaml
+  - applications/staging-foundation.yaml
+  - applications/production-foundation.yaml
