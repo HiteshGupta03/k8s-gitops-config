@@ -1,0 +1,15 @@
+﻿apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: mbeautycakes-dev
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  description: mBeautyCakes development environment on AWS EKS
+  sourceRepos:
+    - https://github.com/HiteshGupta03/k8s-gitops-platform.git
+  destinations:
+    - namespace: mbeautycakes
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist: []

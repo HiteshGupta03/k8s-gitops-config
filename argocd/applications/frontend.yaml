@@ -1,0 +1,21 @@
+﻿apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: frontend
+  namespace: argocd
+spec:
+  project: mbeautycakes-dev
+  source:
+    repoURL: https://github.com/HiteshGupta03/k8s-gitops-platform.git
+    targetRevision: main
+    path: helm/frontend
+    helm:
+      releaseName: frontend
+      valueFiles:
+        - values-eks-dev.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: mbeautycakes
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=false
