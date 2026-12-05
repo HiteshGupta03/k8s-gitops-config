@@ -10,3 +10,6 @@ resources:
   - applications/order-service.yaml
   - applications/staging-foundation.yaml
   - applications/production-foundation.yaml
+  - applications/monitoring-foundation.yaml
+  - applications/monitoring.yaml
+  - applications/grafana-dashboards.yaml
