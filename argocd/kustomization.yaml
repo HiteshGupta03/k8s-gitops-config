@@ -13,3 +13,5 @@ resources:
   - applications/monitoring-foundation.yaml
   - applications/monitoring.yaml
   - applications/grafana-dashboards.yaml
+  - applications/dev-foundation.yaml
+  - applications/storage-foundation.yaml
