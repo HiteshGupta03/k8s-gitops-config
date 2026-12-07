@@ -12,6 +12,13 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: default
+  ignoreDifferences:
+    - group: storage.k8s.io
+      kind: StorageClass
+      name: gp3
+      jsonPointers:
+        - /metadata/annotations/argocd.argoproj.io~1tracking-id
   syncPolicy:
     syncOptions:
       - CreateNamespace=false
+      - RespectIgnoreDifferences=true
