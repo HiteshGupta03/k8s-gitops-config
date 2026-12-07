@@ -19,6 +19,9 @@ spec:
       jsonPointers:
         - /metadata/annotations/argocd.argoproj.io~1tracking-id
   syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
     syncOptions:
       - CreateNamespace=false
       - RespectIgnoreDifferences=true
