@@ -14,6 +14,7 @@ spec:
         valueFiles:
           - $values/helm/monitoring/kube-prometheus-stack/values.yaml
           - $values/helm/monitoring/kube-prometheus-stack/values-eks.yaml
+          - $values/helm/monitoring/kube-prometheus-stack/values-alertmanager-ansible.yaml
     - repoURL: https://github.com/HiteshGupta03/k8s-gitops-platform.git
       targetRevision: main
       ref: values
