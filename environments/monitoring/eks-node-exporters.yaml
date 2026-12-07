@@ -1,0 +1,21 @@
+---
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: eks-node-exporters
+  namespace: monitoring
+  labels:
+    release: monitoring
+    app.kubernetes.io/part-of: k8s-capstone
+spec:
+  jobName: eks-node-exporter
+  scrapeInterval: "30s"
+  scrapeTimeout: "10s"
+  metricsPath: "/metrics"
+  staticConfigs:
+    - targets:
+        - "10.0.15.79:9100"
+        - "10.0.18.216:9100"
+      labels:
+        cluster: k8s-capstone-dev
+        environment: dev
