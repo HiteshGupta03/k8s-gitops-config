@@ -8,7 +8,7 @@ metadata:
     release: monitoring
     app.kubernetes.io/part-of: k8s-capstone
 spec:
-  jobName: eks-node-exporter
+  jobName: node-exporter
   scrapeInterval: "30s"
   scrapeTimeout: "10s"
   metricsPath: "/metrics"
