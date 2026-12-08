@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: mbeautycakes-dev-foundation
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  description: Creates only the mBeautyCakes development Namespace
+  sourceRepos:
+    - https://github.com/HiteshGupta03/k8s-gitops-config.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: default
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+      name: mbeautycakes
+  namespaceResourceBlacklist:
+    - group: "*"
+      kind: "*"

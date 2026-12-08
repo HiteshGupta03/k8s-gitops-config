@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: mbeautycakes-storage
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  description: Manages only the gp3 EBS StorageClass
+  sourceRepos:
+    - https://github.com/HiteshGupta03/k8s-gitops-config.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: default
+  clusterResourceWhitelist:
+    - group: storage.k8s.io
+      kind: StorageClass
+      name: gp3
+  namespaceResourceBlacklist:
+    - group: "*"
+      kind: "*"

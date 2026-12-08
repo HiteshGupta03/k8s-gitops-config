@@ -4,7 +4,7 @@ metadata:
   name: dev-foundation
   namespace: argocd
 spec:
-  project: default
+  project: mbeautycakes-dev-foundation
   source:
     repoURL: https://github.com/HiteshGupta03/k8s-gitops-config.git
     targetRevision: main

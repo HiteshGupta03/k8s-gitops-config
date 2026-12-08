@@ -15,3 +15,9 @@ spec:
   clusterResourceWhitelist:
     - group: ""
       kind: Namespace
+      name: mbeautycakes-staging
+  namespaceResourceWhitelist:
+    - group: rbac.authorization.k8s.io
+      kind: Role
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding

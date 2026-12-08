@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: mbeautycakes-monitoring-foundation
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  description: Creates the monitoring Namespace and node-exporter ScrapeConfig
+  sourceRepos:
+    - https://github.com/HiteshGupta03/k8s-gitops-config.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: monitoring
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+      name: monitoring
+  namespaceResourceWhitelist:
+    - group: monitoring.coreos.com
+      kind: ScrapeConfig

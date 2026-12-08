@@ -4,7 +4,7 @@ metadata:
   name: storage-foundation
   namespace: argocd
 spec:
-  project: default
+  project: mbeautycakes-storage
   source:
     repoURL: https://github.com/HiteshGupta03/k8s-gitops-config.git
     targetRevision: main

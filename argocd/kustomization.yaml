@@ -1,6 +1,12 @@
 ﻿apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
+  - projects/default.yaml
+  - projects/mbeautycakes-dev-foundation.yaml
+  - projects/mbeautycakes-storage.yaml
+  - projects/mbeautycakes-monitoring-foundation.yaml
+  - projects/mbeautycakes-monitoring-stack.yaml
+  - projects/mbeautycakes-grafana-dashboards.yaml
   - projects/mbeautycakes-dev.yaml
   - projects/mbeautycakes-staging.yaml
   - projects/mbeautycakes-production.yaml
