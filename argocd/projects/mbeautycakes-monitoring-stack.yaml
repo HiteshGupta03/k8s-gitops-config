@@ -65,6 +65,9 @@ spec:
       kind: ClusterRole
       name: monitoring-kube-state-metrics
     - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: monitoring-kube-prometheus-admission
+    - group: rbac.authorization.k8s.io
       kind: ClusterRoleBinding
       name: monitoring-grafana-clusterrolebinding
     - group: rbac.authorization.k8s.io
@@ -76,6 +79,9 @@ spec:
     - group: rbac.authorization.k8s.io
       kind: ClusterRoleBinding
       name: monitoring-kube-state-metrics
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: monitoring-kube-prometheus-admission
   namespaceResourceWhitelist:
     - group: ""
       kind: ConfigMap
@@ -97,3 +103,9 @@ spec:
       kind: PrometheusRule
     - group: monitoring.coreos.com
       kind: ServiceMonitor
+    - group: batch
+      kind: Job
+    - group: rbac.authorization.k8s.io
+      kind: Role
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding
