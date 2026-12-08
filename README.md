@@ -13,5 +13,26 @@ Declarative Kubernetes configuration managed through ArgoCD.
 ## Deployment Strategy
 Git is the source of truth for Kubernetes deployments.
 
+## Security and live verification
+
+The repository contains nine restricted Argo CD AppProjects.
+The default project is restricted to managing Applications and
+AppProjects in the `argocd` namespace. Development, staging,
+production, storage, monitoring and Grafana dashboard Applications
+use dedicated source, destination and resource allow-lists.
+
+On 8 December 2026, the root Application and 11 child Applications
+were observed Synced and Healthy on EKS. The monitoring project's
+additional exact chart resource permissions were added in commit
+`6cd0442`, after which the monitoring Application returned to
+Synced/Healthy.
+
+The EKS API server accepted the rendered security configuration
+during a server-side dry-run before rollout. The dry-run itself
+did not mutate live cluster resources.
+
 ## Project Status
-Under development.
+
+Implemented and deployed through Argo CD as part of the mBeautyCakes Kubernetes GitOps Platform.
+
+On 8 December 2026, all 12 Applications listed by `kubectl get applications -n argocd` (the root Application and 11 child Applications) were observed Synced and Healthy. The repository provides the GitOps Application definitions, environment foundations, namespaces and RBAC configuration; application and monitoring Helm values are maintained in the separate `k8s-gitops-platform` repository.
