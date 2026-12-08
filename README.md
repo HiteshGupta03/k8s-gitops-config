@@ -31,6 +31,24 @@ The EKS API server accepted the rendered security configuration
 during a server-side dry-run before rollout. The dry-run itself
 did not mutate live cluster resources.
 
+## Staging and production RBAC verification
+
+Live EKS verification on 8 December 2026 confirmed both restricted
+IAM roles could be assumed successfully through AWS STS.
+
+- Staging role `k8s-capstone-staging-developer` maps to
+  `mbeautycakes-staging-developers`. It can read Pods, list and
+  patch Deployments, and create Jobs. Deployment deletion and
+  Secret access are denied.
+- Production role `k8s-capstone-production-readonly` maps to
+  `mbeautycakes-production-readonly`. It can read Pods and list
+  Deployments. Deployment patching, Job creation, Pod deletion
+  and Secret access are denied.
+
+Both namespaces, Roles, RoleBindings and EKS access entries were
+present in the live cluster. All 12 `kubectl auth can-i` decisions
+matched their expected allow/deny outcomes.
+
 ## Project Status
 
 Implemented and deployed through Argo CD as part of the mBeautyCakes Kubernetes GitOps Platform.
